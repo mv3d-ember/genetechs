@@ -1,46 +1,120 @@
+* { box-sizing: border-box; }
+
 body {
-    background-color: aquamarine;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #12261c;
+  background-image: radial-gradient(circle at 50% 0%, #1f4a33 0%, #12261c 70%);
+  color: #eef5ef;
+  min-height: 100vh;
 }
-#title {
-    font-size: 100px;
-    color:rgb(63, 102, 89);
-    text-align: center;
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  text-align: center;
+  padding: 16px;
+  background: rgba(14, 32, 23, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 2px solid #2f6b48;
 }
-.parent {
-    font-size: 45px;
-    background-color: rgb(162, 206, 245);
-    border-color: transparent;
+
+h1 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: 1px; }
+
+.total-box {
+  display: inline-block;
+  background: #0a1610;
+  border: 3px solid #d4af37;
+  border-radius: 14px;
+  padding: 8px 28px;
 }
-.parent {
-    display: block;
-    margin: 10px auto;
+.total-label { font-size: .85rem; text-transform: uppercase; color: #d4af37; letter-spacing: 2px; }
+.total {
+  font-family: "Courier New", monospace;
+  font-size: 2.6rem;
+  font-weight: bold;
+  color: #7dff9e;
+  transition: transform .12s;
 }
-#listbut {
-    display: block;
-    margin: 10px auto;
-    background-color: rgb(162, 206, 245);
-    border-color: transparent;
-    font-size: 50px;
+.total.bump { transform: scale(1.08); }
+
+.controls { margin-top: 10px; display: flex; gap: 10px; justify-content: center; }
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  background: #2f6b48;
+  color: white;
+  font-weight: 600;
 }
-#listbut:hover {
-    cursor: pointer;
+button:hover { background: #3c8a5c; }
+button.danger { background: #8a2f2f; }
+button.danger:hover { background: #a83a3a; }
+.hint { margin: 8px 0 0; font-size: .85rem; color: #a9c7b2; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h2 { border-bottom: 1px solid #2f6b48; padding-bottom: 4px; }
+
+.money-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 16px;
 }
-#bad {
-    text-align: center;
-    color: crimson;
+.money-grid.bills { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+
+.item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  user-select: none;
 }
-#back {
-    display: block;
-    margin: 10px auto;
-    background-color: rgb(162, 206, 245);
-    border-color: transparent;
-    font-size: 50px;
+.item .pic {
+  display: block;
+  width: 100%;
+  background: none;
+  padding: 0;
+  transition: transform .1s;
 }
-#back {
-    cursor: pointer;
-    text-decoration: none;
+.item .pic:hover { background: none; transform: translateY(-3px) rotate(-2deg); }
+.item .pic:active { transform: scale(0.93); }
+.item svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)); }
+.coin-item svg { max-width: 110px; margin: 0 auto; }
+
+.item .name { margin-top: 8px; font-weight: 600; }
+.item .row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
+.item .minus { padding: 2px 10px; background: #444; }
+.item .minus:hover { background: #666; }
+.count {
+  min-width: 2.5em;
+  font-family: "Courier New", monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
 }
-.pos {
-    text-align:center;
-    font-size: 45px;
+
+.float {
+  position: fixed;
+  pointer-events: none;
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: #7dff9e;
+  text-shadow: 0 2px 4px #000;
+  animation: floatUp .8s ease-out forwards;
+  z-index: 100;
 }
+.float.neg { color: #ff8a8a; }
+@keyframes floatUp {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to   { opacity: 0; transform: translate(-50%, -60px); }
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); }
+th { color: #d4af37; }
+td:nth-child(2), td:nth-child(3), th:nth-child(2), th:nth-child(3) { text-align: right; font-family: "Courier New", monospace; }
+.empty { color: #7f9a88; font-style: italic; }

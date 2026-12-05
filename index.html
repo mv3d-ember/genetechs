@@ -1,22 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/960px-Visual_Studio_Code_1.35_icon.svg.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Money Counter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1 id="title">Genetic Cross</h1>
-    <select id="P1" class="parent">
-        <option value="none">please select parent one's gene</option>
-        <option value="GG">GG</option>
-        <option value="Gg">Gg</option>
-        <option value="gg">gg</option>
-    </select>
-    <select id="P2" class="parent">
-        <option value="none">please select parent two's gene</option>
-        <option value="GG">GG</option>
-        <option value="Gg">Gg</option>
-        <option value="gg">gg</option>
-    </select>
-    <button id="listbut" onclick="seeres()">See Results</button>
-    <p id="bad"></p>
+  <header>
+    <h1>Money Counter</h1>
+    <div class="total-box">
+      <div class="total-label">Total</div>
+      <div id="total" class="total">$0.00</div>
+    </div>
+    <div class="controls">
+      <button id="undo" type="button">↶ Undo</button>
+      <button id="reset" type="button" class="danger">Reset</button>
+    </div>
+    <p class="hint">Click money to add it. Right-click (or press the − button) to take one away.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Coins</h2>
+      <div id="coins" class="money-grid"></div>
+    </section>
+    <section>
+      <h2>Bills</h2>
+      <div id="bills" class="money-grid bills"></div>
+    </section>
+    <section>
+      <h2>Breakdown</h2>
+      <table id="breakdown">
+        <thead><tr><th>Money</th><th>Count</th><th>Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
+</html>
